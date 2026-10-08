@@ -1,0 +1,220 @@
+/* Zip EV · night grid. Brand styles (component classes live in @layer components, lesson 46). */
+
+:root {
+  --sodium: #ff9a3c;
+  --cyan: #00e5ff;
+  --ink: #0b0d10;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer components {
+  /* Michroma is wide: big display sizes need negative tracking (lesson 38), caps labels positive */
+  .zp-display {
+    font-family: var(--font-display-family), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .zp-num {
+    font-family: var(--font-display-family), sans-serif;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .zp-label {
+    font-family: var(--font-body-family), sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .zp-body {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* buttons: square (content) vs pill (controls) rule — buttons are controls, so pills */
+  .zp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: var(--accent-text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: box-shadow 0.4s var(--ease-out);
+  }
+  .zp-btn:hover {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--cyan) 18%, transparent);
+  }
+  .zp-btn-ghost {
+    background: transparent;
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* S1 seam: a thin dashed lane line between sections (slides sideways with scroll in Round 3) */
+  .zp-lane {
+    position: relative;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 30%, transparent) 0 44px, transparent 44px 92px);
+    background-position: var(--lane-x, 0) 0;
+  }
+
+  /* C10 spec sheet rows */
+  .zp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .zp-row > :first-child {
+    color: var(--muted);
+  }
+}
+
+/* Sodium wash: a page-wide, very faint light layer that never dims (lesson 71). Motion added in Round 2/3. */
+.zp-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(120% 60% at 50% 115%, color-mix(in srgb, var(--sodium) 9%, transparent), transparent 70%),
+    radial-gradient(90% 50% at 50% -10%, color-mix(in srgb, var(--cyan) 5%, transparent), transparent 70%);
+}
+
+/* Sodium wash life: an irregular LINEAR opacity loop from the first paint, no flat stretch (lesson 71) */
+.zp-wash {
+  animation: zp-wash 2.3s linear infinite;
+}
+@keyframes zp-wash {
+  0% { opacity: 0.7; }
+  23% { opacity: 1; }
+  41% { opacity: 0.78; }
+  67% { opacity: 0.95; }
+  84% { opacity: 0.74; }
+  100% { opacity: 0.7; }
+}
+
+/* Loader: the outline starts drawing with CSS from the first paint (lesson 11); JS takes over at hydration */
+.zp-loader-draw {
+  animation: zp-draw 5s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+}
+@keyframes zp-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0.2; }
+}
+
+/* Ride stop cards: dim until the rider passes them */
+.zp-stop {
+  opacity: 0.4;
+  transform: translateY(6px);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+.zp-stop.is-on {
+  opacity: 1;
+  transform: none;
+  border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
+}
+
+html.is-static {
+  .zp-wash, .zp-loader-draw { animation: none; }
+}
+
+/* Loader life: broad soft band (behind the outline, white-cyan, faint) + charge glow */
+.zp-loader-band {
+  background: linear-gradient(90deg, transparent, rgba(160, 240, 255, 0.07) 35%, rgba(200, 248, 255, 0.16) 50%, rgba(160, 240, 255, 0.07) 65%, transparent);
+  animation: zp-band 1.5s linear infinite;
+}
+@keyframes zp-band {
+  from { transform: translateX(-420px); }
+  to { transform: translateX(1440px); }
+}
+.zp-loader-glow {
+  opacity: 0.25;
+  background: radial-gradient(closest-side, rgba(0, 229, 255, 0.16), transparent 75%);
+}
+
+/* ---------- Round 3 · section life ---------- */
+/* A5 cornering light: sweeps left ↔ right across the road (in perspective: smaller + dimmer far right) */
+.zp-corner-beam { animation: zp-corner 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+.zp-corner-cone { animation: zp-cone 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; transform-origin: 90% 10%; }
+@keyframes zp-corner {
+  from { transform: translateX(-12%) scale(1.08); opacity: 0.95; }
+  to { transform: translateX(78%) translateY(-10%) scale(0.72); opacity: 0.7; }
+}
+@keyframes zp-cone {
+  from { transform: rotate(-6deg); opacity: 0.9; }
+  to { transform: rotate(10deg); opacity: 0.6; }
+}
+.zp-push { animation: zp-push 7s linear infinite alternate; }
+@keyframes zp-push { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+/* A6 rolling wheel: the masked copy spins counter-clockwise (riding left), road light streaks race left → right */
+.zp-wheel-spin { animation: zp-spin 0.55s linear infinite; }
+@keyframes zp-spin { to { transform: rotate(-360deg); } }
+.zp-road-streaks {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 140px, rgba(255, 170, 90, 0.22) 140px 220px, transparent 220px 420px) 0 30% / 840px 3px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 90px, rgba(255, 190, 120, 0.16) 90px 200px, transparent 200px 360px) 0 58% / 720px 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 200px, rgba(140, 235, 255, 0.14) 200px 260px, transparent 260px 520px) 0 82% / 1040px 2px no-repeat;
+  background-repeat: repeat-x;
+  filter: blur(1.5px);
+  animation: zp-streak 0.7s linear infinite;
+}
+@keyframes zp-streak { to { background-position: 840px 30%, 720px 58%, 1040px 82%; } }
+
+/* S1 lane seam slides sideways with the scroll (the root var is set in Page motion) */
+.zp-lane { background-position: var(--lane-x, 0px) 0; }
+
+html.is-static {
+  .zp-corner-beam, .zp-corner-cone, .zp-push, .zp-wheel-spin, .zp-road-streaks { animation: none; }
+}
+
+/* ---------- Round 4 · details (real hover and the record pointer's .is-hover look the same) ---------- */
+@layer components {
+  .zp-btn.is-hover {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--cyan) 18%, transparent);
+  }
+  .zp-btn-ghost:hover,
+  .zp-btn-ghost.is-hover {
+    box-shadow: inset 0 0 0 1px var(--cyan);
+    color: var(--cyan);
+  }
+  .zp-btn.is-press,
+  .zp-command.is-press {
+    transform: scale(0.96);
+  }
+  .zp-btn { transition: box-shadow 0.4s var(--ease-out), color 0.3s var(--ease-out), transform 0.16s var(--ease-out); }
+  .zp-card { transition: border-color 0.4s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  .zp-card:hover,
+  .zp-card.is-hover {
+    border-color: color-mix(in srgb, var(--cyan) 60%, transparent);
+    box-shadow: 0 30px 70px -40px rgba(0, 229, 255, 0.45);
+  }
+  .zp-card img { transition: transform 0.7s var(--ease-out); }
+  .zp-card:hover img,
+  .zp-card.is-hover img {
+    transform: scale(1.04) translateY(-4px);
+  }
+  .zp-command.is-hover {
+    border-color: color-mix(in srgb, var(--cyan) 60%, transparent);
+    color: var(--text);
+  }
+  .zp-stop:hover { border-color: color-mix(in srgb, var(--cyan) 70%, transparent); }
+}
