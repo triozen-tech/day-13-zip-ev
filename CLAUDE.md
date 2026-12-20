@@ -63,6 +63,13 @@ At the very start of every new day (Round 0), **ask first: "Which plan today: Pr
 
 **FULL mode (Max)**: everything as written below: recorded 1440 reels after each round that must PASS, record pointer, hands-free scripts, full screenshots and reports.
 
+### Assets: Flow first, Blender only rarely (lesson 113)
+- **Default for every asset: Google Flow** (images + videos) **plus code effects**.
+- **Blender ONLY for simple smooth objects** (bottle, can, jar, glass, perfume, simple box) **and only when a 3D turntable/spin is the site's signature.**
+- **Never Blender** for vehicles, complex gadgets, mechanical close-ups, food, people or places.
+- **Max one attempt, ~30 min.** Compare it side by side with the Flow master shot; if it doesn't look equally real, drop it at once and use Flow stills + code motion. **Don't start a second Blender pass without asking the user.**
+- Round 0 lists **each asset's source: Flow, code or Blender (with the reason)**.
+
 ### Round 0 — Design direction (no code yet)
 0. **Ask "Which plan today: Pro or Max?"** and wait (see Build modes). Then **read `docs/LESSONS.md`.**
 1. **Clear the previous site's assets**: delete the old site's raw files, images and frames (`raw/*`, `public/images/<old-slug>/`, `public/frames/<old-slug>-*`, `cover.jpg`) and any demo assets (they are tracked in git now), so only the new site's assets exist. The old site stays safe in its own day folder (and in the local `archive/`).
@@ -72,7 +79,7 @@ At the very start of every new day (Round 0), **ask first: "Which plan today: Pr
 5. **Plan 9–12 sections**: 1 hero + ~3 cinematic + ~5 shop-style + footer. For each: name, **its SECTION-MENU layout code** (HR, FT, BN, PS, ST, SY, GL, SP, PR, FQ, CT, NL, FO), the pattern/layout it starts from, and *how it will be restyled*. **No layout code used twice on the site, and none that any of the last 3 sites used** (SITES-LOG → Layouts column).
 6. **Plan the motion**: give every section (loader, nav and footer included) **one motion code** from `docs/MOTION-MENU.md` (each SECTION-MENU entry lists the motion codes that suit its layout). **No code used twice** on the site, and **"just fade in" is not allowed** as a section's motion. **The hero and signature must not repeat ANY earlier site's hero or signature**: check every row of `docs/SITES-LOG.md` (Hero, Signature and Motion columns), not just yesterday's. **The hero must not be a "shape grows to full screen / portal" opening** (a window, arch, plate, card or doorway that expands to fill the screen). Also note the transitions between sections (X codes) and the planned details (hover, cursor).
 7. **Traveling object (every 3rd site)**: Every 3rd site, starting Day 9 (days 9, 12, 15, 18, 21, 24, 27, 30), must have a TRAVELING OBJECT: one cut-out object that travels down the page with the scroll and lands in each section (Flip / MotionPath, from the floating objects menu F1–F8). Round 0 must plan its path section by section, say where it hides, and list the cut-out .png it needs (made from an existing asset with npm run cutout, no extra Flow images if possible). Calm easing, never covers text, never pauses in record mode. Put it in `DESIGN.md` (choices table, section plan and its own Motion map row with the F code) and in the SITES-LOG **Traveling object** column. Other days: write "—" there.
-8. **Write `site/DESIGN.md`** with: the choices + a one-line reason each, the section plan, the **Motion map** table (section → **layout code** → motion code → how it plays here → record mode (no Phone column); template at the end of MOTION-MENU.md), and the assets still needed (with prompts from `docs/AI-VIDEO-PROMPTS.md`). Reasons describe *this* site, never old ones.
+8. **Write `site/DESIGN.md`** with: the choices + a one-line reason each, the section plan, the **Motion map** table (section → **layout code** → motion code → how it plays here → record mode (no Phone column); template at the end of MOTION-MENU.md), and the assets still needed (with prompts from `docs/AI-VIDEO-PROMPTS.md`), each marked **Flow, code or Blender + reason** (see "Assets: Flow first"). Reasons describe *this* site, never old ones.
    - Put the "different from the last sites" comparison table in **`docs/SITES-LOG.md` only** (under "Uniqueness checks"), not in `DESIGN.md`, so old project names never appear in the repo. `DESIGN.md` just says "8 of 8 different, see the sites log".
 9. **Ask the user**: approve the direction and the Motion map, and generate any missing assets.
 
